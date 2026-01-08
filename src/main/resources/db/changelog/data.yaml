@@ -1,0 +1,38 @@
+databaseChangeLog:
+  - changeSet:
+      id: 4-insert-admin-user
+      author: krishna
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: librarian
+
+              - column:
+                  name: password
+                  value: $2a$12$53RxI7Od4sSGYe6LB2gdOuvv2/2NggTR9061gbeC3.Ceq.oZX4Hd2
+
+              - column:
+                  name: role
+                  value: ADMIN
+  - changeSet:
+      id: 5-insert-member-user
+      author: krishna
+      context: dev
+      changes:
+        - insert:
+            tableName: users
+            columns:
+              - column:
+                  name: username
+                  value: member
+
+              - column:
+                  name: password
+                  value: $2a$12$53RxI7Od4sSGYe6LB2gdOuvv2/2NggTR9061gbeC3.Ceq.oZX4Hd2
+
+              - column:
+                  name: role
+                  value: USER
